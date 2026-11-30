@@ -263,3 +263,36 @@ h2 { font-family: var(--serif); font-weight: 500; font-size: 56px; line-height: 
 .header.scrolled .nav { font-size: 12px; }
 
 
+
+
+/* Mobile dropdown menu */
+.burger { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.burger span { display: block; width: 22px; height: 1.5px; background: #fff; transition: transform .25s, opacity .25s; }
+@media (max-width: 860px) {
+  .header { flex-wrap: nowrap; padding-top: 18px; padding-bottom: 18px; }
+  .header .logo { height: 30px; }
+  .burger { display: flex; order: 3; margin-left: 4px; }
+  .icons { margin-left: auto; }
+  .header .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 5% 20px;
+    background: rgba(46,17,32,.97); font-size: 14px; opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity .25s, transform .25s, visibility .25s; }
+  .header .nav a { padding: 14px 0; border-bottom: 1px solid rgba(242,236,231,.12); }
+  .header .nav a.active { border-bottom: 1px solid rgba(242,236,231,.12); color: var(--tan); }
+  .header.menu-open { background: rgba(46,17,32,.97); }
+  .header.menu-open .nav { opacity: 1; visibility: visible; transform: none; }
+  .menu-open .burger span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .menu-open .burger span:nth-child(2) { opacity: 0; }
+  .menu-open .burger span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+}
+
+/* Mobile: two wines per view */
+@media (max-width: 700px) {
+  .neu-scroller { gap: 16px; }
+  .neu-item { flex-basis: calc((100% - 16px) / 2) !important; }
+  .neu-bottle { height: 260px; } .neu-bottle img { height: 240px; }
+  .neu-name { font-size: 16px; }
+  .wine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .wine-img { height: 220px; } .wine-img img { height: 200px; }
+  .wine h3 { font-size: 17px; }
+  .section-head { align-items: center; }
+}
